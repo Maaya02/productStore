@@ -70,13 +70,14 @@ export const addNewProduct = async (req, res) => {
 
 export const deleteProduct = async (req, res) => {
     const { id } = req.params
-    console.log("id", id)
+     if (!mongoose.Types.ObjectId.isValid(id))
+        return res.status(404).json({ success: false, message: "No product is found with that id" })
     try {
         await Product.findByIdAndDelete(id);
         res.status(200).json({ success: true, message: "product deleted" })
     } catch (error) {
         console.error("error in deleting product", error.message)
-        res.status(404).json({ success: false, message: "Server Error" })
+        res.status(500).json({ success: false, message: "Server Error" })
     }
 }
 

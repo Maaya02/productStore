@@ -7,13 +7,14 @@ dotenv.config();
 
 const app = express()
 //console.log(process.env.MONGO_URI)
+const port = process.env.PORT 
 
 // middleware that allows us to accept JSON data in the req.body
 app.use(express.json())
 
 app.use("/api/products", productRoutes)
-app.listen(5000, () => {
+app.listen(port, () => {
     connectDB()
-    console.log("Server Started at http://localhost:5000")
+    console.log("Server Started at" , port)
 })
 
